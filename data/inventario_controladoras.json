@@ -1,0 +1,70 @@
+{
+    "proyecto": "TrafficLab",
+    "objetivo": "Supervision y diagnostico de controladoras",
+    "modo_integracion": "solo_lectura",
+    "equipos": [
+        {
+            "fabricante": "Telvent",
+            "modelo": "RMXY",
+            "firmware": null,
+            "protocolo_reportado": "NTCIP",
+            "protocolo_confirmado": false,
+            "transporte": null,
+            "direccionamiento": null,
+            "interfaz_comunicacion": {
+                "fabricante": "Moxa",
+                "modelo": null,
+                "funcion_confirmada": false
+            },
+            "documentacion": {
+                "manual": false,
+                "especificacion_protocolo": false,
+                "MIB": false,
+                "API_SDK": false
+            },
+            "estado_integracion": "pendiente_de_documentacion"
+        },
+        {
+            "fabricante": "Telvent",
+            "modelo": "RMX",
+            "firmware": null,
+            "protocolo_reportado": "NTCIP",
+            "protocolo_confirmado": false,
+            "transporte": null,
+            "direccionamiento": null,
+            "interfaz_comunicacion": {
+                "fabricante": "Moxa",
+                "modelo": null,
+                "funcion_confirmada": false
+            },
+            "documentacion": {
+                "manual": false,
+                "especificacion_protocolo": false,
+                "MIB": false,
+                "API_SDK": false
+            },
+            "estado_integracion": "pendiente_de_documentacion"
+        },
+        {
+            "fabricante": "ETRA",
+            "modelo": "Ecocity",
+            "firmware": null,
+            "protocolo_reportado": "NTCIP",
+            "protocolo_confirmado": false,
+            "transporte": null,
+            "direccionamiento": null,
+            "interfaz_comunicacion": {
+                "fabricante": null,
+                "modelo": null,
+                "funcion_confirmada": false
+            },
+            "documentacion": {
+                "manual": false,
+                "especificacion_protocolo": false,
+                "MIB": false,
+                "API_SDK": false
+            },
+            "estado_integracion": "pendiente_de_documentacion"
+        }
+    ]
+}

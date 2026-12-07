@@ -1,0 +1,730 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; font-family: Inter, "Segoe UI", sans-serif; background: #10151d; color: #eef2f7; }
+body { margin: 0; }
+header { padding: 30px max(20px, calc((100% - 1050px) / 2)); background: #171f2b; border-bottom: 1px solid #2a3545; }
+.eyebrow { color: #67d6c0; font-size: .75rem; letter-spacing: .16em; font-weight: 700; }
+h1 { margin: 9px 0; font-size: clamp(1.7rem, 4vw, 2.5rem); }
+header p, .muted { color: #aab6c6; }
+main { max-width: 1050px; margin: 24px auto; padding: 0 16px 40px; display: grid; gap: 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.panel { background: #171f2b; border: 1px solid #2a3545; border-radius: 16px; padding: 20px; min-width: 0; }
+.status-panel { grid-column: 1 / -1; }
+h2 { margin: 0 0 14px; font-size: 1.15rem; }
+h3 { font-size: .95rem; margin: 0 0 12px; }
+.panel-heading, .controls, .legend { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.pill { border: 1px solid #367b70; color: #79e0ca; border-radius: 999px; padding: 5px 10px; font-size: .7rem; font-weight: 700; }
+.status-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.status-grid > div { background: #202a38; border-radius: 10px; padding: 12px; display: grid; gap: 7px; }
+.status-grid strong { font-size: 1.1rem; }
+.muted { font-size: .88rem; }
+.small { font-size: .78rem; }
+.intersection { height: 400px; position: relative; overflow: hidden; border-radius: 12px; background: #24372f; margin: 20px 0 12px; }
+.road { position: absolute; background: #3b4551; }
+.road.vertical { height: 100%; width: 100px; left: calc(50% - 50px); top: 0; border-left: 2px dashed #77818d; border-right: 2px dashed #77818d; }
+.road.horizontal { width: 100%; height: 100px; top: calc(50% - 50px); left: 0; border-top: 2px dashed #77818d; border-bottom: 2px dashed #77818d; }
+.road-label { position: absolute; z-index: 2; font-size: .68rem; font-weight: 700; color: #d7e0e9; }
+.north { top: 8px; left: calc(50% + 60px); }.south { bottom: 8px; left: calc(50% + 60px); }
+.west { top: calc(50% + 60px); left: 8px; }.east { top: calc(50% + 60px); right: 8px; }
+.signal { z-index: 3; position: absolute; display: flex; gap: 5px; background: #111820; padding: 7px; border-radius: 10px; box-shadow: 0 3px 12px #0006; }
+/* Semáforo Norte: controla el acceso NS 
+   Cabezal horizontal, fuera del cruce, arriba a la derecha */
+.signal-ns {
+  top: calc(50% - 85px);
+  right: calc(50% + 54px);
+  left: auto;
+  bottom: auto;
+  flex-direction: row;
+}
+
+/* Semáforo Sur: controla el acceso SN 
+  Cabezal horizontal, fuera del cruce, abajo a la izquierda */
+.signal-sn {
+  top: calc(50% + 54px);
+  left: calc(50% + 54px);
+  right: auto;
+  bottom: auto;
+  flex-direction: row;
+}
+
+/* Semáforo Este: controla el acceso EO 
+    Cabezal vertical, fuera del cruce, arriba a la derecha */
+.signal-eo {
+  top: calc(50% - 129px);
+  left: calc(50% + 54px);
+  right: auto;
+  bottom: auto;
+  flex-direction: column;
+}
+
+/* Semáforo Oeste: controla el acceso OE
+    Cabezal vertical, fuera del cruce, abajo a la izquierda */
+.signal-oe {
+  top: calc(50% + 54px);
+  right: calc(50% + 54px);
+  left: auto;
+  bottom: auto;
+  flex-direction: column;
+}
+.lamp { width: 17px; height: 17px; border-radius: 50%; background: #38414b; border: 1px solid #56616e; }
+.lamp.on.red, .dot.red { background: #ff535d; }.lamp.on.yellow, .dot.yellow { background: #ffc857; }.lamp.on.green, .dot.green { background: #43d18b; }
+.legend { justify-content: center; color: #bdc7d4; font-size: .8rem; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.dot { width: 9px; height: 9px; display: inline-block; border-radius: 50%; }
+button { background: #55d6bc; color: #0d201c; border: 0; padding: 11px 15px; border-radius: 9px; font-weight: 700; cursor: pointer; }
+button.secondary { background: #2a3545; color: #eef2f7; }
+.controls { justify-content: flex-start; margin-top: 16px; }
+.time-group { border: 1px solid #303c4d; border-radius: 12px; padding: 14px; margin: 14px 0; display: grid; gap: 12px; }
+label { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: .88rem; color: #c7d1de; }
+input { width: 90px; background: #0f151e; color: #fff; border: 1px solid #435066; padding: 8px; border-radius: 7px; }
+.message { min-height: 1.2em; font-size: .85rem; color: #79e0ca; }
+.message.error { color: #ff858b; }
+li { margin: 9px 0; color: #c8d1dd; line-height: 1.45; }
+.warning { padding: 12px; border-left: 3px solid #e9b95e; background: #302b21; color: #f3dca9; font-size: .85rem; line-height: 1.5; }
+@media (max-width: 720px) { main { grid-template-columns: 1fr; } .status-panel { grid-column: auto; } .status-grid { grid-template-columns: repeat(2, 1fr); } .intersection { height: 300px; } }
+
+
+/* --- Vehículos de la simulación --- */
+
+.vehicle {
+  position: absolute;
+  z-index: 2;
+  width: 25px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #dce8f5;
+  border-radius: 7px;
+  background: blue;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px #0008;
+  transition: none;
+}
+
+/* NS: Norte -> Sur */
+.vehicle-ns {
+  left: calc(50% + 10px);
+}
+
+/* SN: Sur -> Norte */
+.vehicle-sn {
+  left: calc(50% - 35px);
+  background: red;
+}
+
+/* EO: Este -> Oeste */
+.vehicle-eo {
+  width: 38px;
+  height: 25px;
+  top: calc(50% - 37px);
+  background: #ffc857;
+  color: #17202a;
+}
+
+/* OE: Oeste -> Este */
+.vehicle-oe {
+  width: 38px;
+  height: 25px;
+  top: calc(50% + 12px);
+  background: #67d6c0;
+  color: #10231f;
+}
+
+/* Posiciones iniciales de referencia */
+
+#vehiculo-1 {
+  top: 15px;
+}
+
+#vehiculo-2 {
+  top: calc(100% - 53px);
+}
+
+#vehiculo-3 {
+  left: calc(100% - 53px);
+}
+
+#vehiculo-4 {
+  left: 15px;
+}
+
+
+
+/* --- Panel de supervisión TrafficLab --- */
+
+.supervision-panel {
+  margin: 24px 0;
+  padding: 22px;
+  border: 1px solid #34445a;
+  border-radius: 14px;
+  background: #111c2b;
+  color: #e8eef7;
+}
+
+.supervision-header,
+.supervision-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.supervision-header h2 {
+  margin: 0 0 6px;
+}
+
+.supervision-header p {
+  margin: 0;
+  color: #a9b7c9;
+}
+
+/* Contenedor de tarjetas */
+
+.supervision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+/* Tarjeta individual */
+
+.controladora-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #34445a;
+  border-radius: 10px;
+  background: #182639;
+}
+
+.controladora-card h3 {
+  margin: 0 0 5px;
+}
+
+.controladora-identificacion {
+  color: #a9b7c9;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.controladora-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.supervision-item {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #34445a;
+  border-radius: 9px;
+  background: #111c2b;
+}
+
+.supervision-item span {
+  display: block;
+  margin-bottom: 8px;
+  color: #a9b7c9;
+  font-size: 0.82rem;
+}
+
+.supervision-item strong {
+  overflow-wrap: anywhere;
+}
+
+/* Indicadores de estado */
+
+.supervision-badge {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #354257;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.supervision-normal {
+  background: #174d3b;
+}
+
+.supervision-alarma {
+  background: #743c20;
+}
+
+.supervision-desconocida {
+  background: #354257;
+}
+
+.supervision-desconectada {
+  background: #702d38;
+}
+
+/* Fallas de cada controladora */
+
+.controladora-fallas {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #111c2b;
+}
+
+.controladora-fallas strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.controladora-fallas p {
+  margin: 0;
+  color: #c8d1dd;
+  overflow-wrap: anywhere;
+}
+
+/* Historial de eventos */
+
+.supervision-fallas {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 9px;
+  background: #182639;
+}
+
+.supervision-fallas ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+.supervision-fallas li {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+/* Pie del panel */
+
+.supervision-footer {
+  margin-top: 16px;
+}
+
+.supervision-footer button {
+  padding: 10px 16px;
+  border: 1px solid #50627b;
+  border-radius: 8px;
+  background: #24364e;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.supervision-footer button:hover {
+  background: #304764;
+}
+
+/* Diseño adaptable */
+
+@media (max-width: 700px) {
+  .supervision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .controladora-datos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .controladora-datos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   RESUMEN GENERAL DE SALUD
+========================================= */
+
+.resumen-salud {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.indicador-salud {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: #17212b;
+    border: 1px solid #2b3947;
+    border-radius: 10px;
+}
+
+.indicador-salud-etiqueta {
+    color: #aab7c4;
+    font-size: 13px;
+}
+
+.indicador-salud strong {
+    font-size: 28px;
+    color: #ffffff;
+}
+
+.salud-normal {
+    border-left: 4px solid #2ecc71;
+}
+
+.salud-advertencia {
+    border-left: 4px solid #f1c40f;
+}
+
+.salud-error {
+    border-left: 4px solid #e74c3c;
+}
+
+.salud-desconectada {
+    border-left: 4px solid #84929f;
+}
+
+@media (max-width: 800px) {
+    .resumen-salud {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 450px) {
+    .resumen-salud {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Encabezado del historial de eventos */
+.supervision-fallas-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+/* Botón para exportar eventos a Excel */
+.boton-exportar-eventos {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid #16a34a;
+  border-radius: 6px;
+  background-color: #166534;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.boton-exportar-eventos:hover {
+  background-color: #15803d;
+  color: #ffffff;
+}
+
+.boton-exportar-eventos:focus-visible {
+  outline: 2px solid #22c55e;
+  outline-offset: 3px;
+}
+
+
+/* ==========================================
+   GESTIÓN DE JORNADA OPERATIVA
+========================================== */
+
+.jornada-panel {
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background-color: #172033;
+}
+
+.jornada-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.jornada-encabezado h3 {
+  margin: 0 0 5px;
+}
+
+.jornada-encabezado p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.jornada-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.jornada-abierta {
+  color: #86efac;
+  background-color: #14532d;
+}
+
+.jornada-cerrada {
+  color: #cbd5e1;
+  background-color: #334155;
+}
+
+.jornada-cargando,
+.jornada-sin-datos {
+  color: #cbd5e1;
+  background-color: #334155;
+}
+
+.jornada-datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.jornada-indicador {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 15px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background-color: #1e293b;
+}
+
+.jornada-indicador span,
+.jornada-fecha span {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.jornada-indicador strong {
+  color: #f8fafc;
+  font-size: 26px;
+}
+
+.jornada-fecha {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 0;
+}
+
+.jornada-fecha strong {
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.jornada-mensaje {
+  margin-top: 10px;
+  padding-top: 12px;
+  border-top: 1px solid #334155;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .jornada-panel {
+    padding: 14px;
+  }
+
+  .jornada-datos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================
+   ACCIONES DE JORNADA
+========================================== */
+
+.jornada-acciones {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.boton-cerrar-jornada {
+  padding: 10px 16px;
+  border: 1px solid #991b1b;
+  border-radius: 7px;
+  background-color: #7f1d1d;
+  color: #fecaca;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.boton-cerrar-jornada:hover:not(:disabled) {
+  background-color: #991b1b;
+}
+
+.boton-cerrar-jornada:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================
+   HISTORIAL DE JORNADAS OPERATIVAS
+========================================== */
+
+.historial-jornadas {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  background-color: #172033;
+}
+
+.historial-jornadas-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.historial-jornadas-encabezado h3 {
+  margin: 0 0 5px;
+}
+
+.historial-jornadas-encabezado p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.historial-tabla-contenedor {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #334155;
+  border-radius: 8px;
+}
+
+.historial-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.historial-tabla th {
+  padding: 12px;
+  background-color: #1e293b;
+  color: #94a3b8;
+  text-align: left;
+  font-weight: 600;
+}
+
+.historial-tabla td {
+  padding: 12px;
+  border-top: 1px solid #334155;
+  color: #cbd5e1;
+}
+
+.historial-tabla tbody tr:hover {
+  background-color: #243247;
+}
+
+.historial-tabla .jornada-seleccionada {
+  background-color: #203b42;
+}
+
+.historial-estado {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.historial-estado.abierta {
+  color: #86efac;
+  background-color: #14532d;
+}
+
+.historial-estado.cerrada {
+  color: #cbd5e1;
+  background-color: #334155;
+}
+
+.boton-ver-jornada {
+  padding: 7px 11px;
+  border: 1px solid #367b70;
+  border-radius: 6px;
+  background-color: #174d3b;
+  color: #a7f3d0;
+  font-size: 12px;
+}
+
+.boton-ver-jornada:hover {
+  background-color: #166534;
+}
+
+.historial-mensaje {
+  margin-top: 12px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.historial-eventos-panel {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background-color: #111c2b;
+}
+
+.historial-eventos-panel h4 {
+  margin: 0 0 8px;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.historial-eventos-lista {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+
+.historial-eventos-lista li {
+  padding: 8px 0;
+  border-bottom: 1px solid #263449;
+  color: #cbd5e1;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .historial-jornadas {
+    padding: 14px;
+  }
+
+  .historial-tabla {
+    font-size: 12px;
+  }
+
+  .historial-tabla th,
+  .historial-tabla td {
+    padding: 9px;
+  }
+}

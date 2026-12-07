@@ -1,0 +1,33 @@
+{
+    "id": "GDL-REF-001",
+    "nombre": "Interseccion Av. Lopez Mateos & C. Manuel Acuña",
+    "origen": "Configuracion ilustrativa basada en software Dahua",
+    "modo": "simulacion",
+    "controladora": {
+        "marca": "desconocida",
+        "modelo": "desconocido",
+        "protocolo": "pendiente_de_identificar"
+    },
+    "accesos": [
+        {"id": "N", "nombre": "Norte"},
+        {"id": "S", "nombre": "Sur"},
+        {"id": "E", "nombre": "Este"},
+        {"id": "W", "nombre": "Oeste"}
+    ],
+    "canales": [
+        {"numero": 1, "direccion": "N", "tipo": "vehicular", "canal": 1, "fase": "A"},
+        {"numero": 2, "direccion": "N", "tipo": "peatonal", "canal": 5, "fase": "B"},
+        {"numero": 3, "direccion": "E", "tipo": "vehicular", "canal": 3, "fase": "B"},
+        {"numero": 4, "direccion": "E", "tipo": "peatonal", "canal": 6, "fase": "A"},
+        {"numero": 5, "direccion": "S", "tipo": "vehicular", "canal": 2, "fase": "A"},
+        {"numero": 6, "direccion": "S", "tipo": "peatonal", "canal": 7, "fase": "B"},
+        {"numero": 7, "direccion": "W", "tipo": "vehicular", "canal": 4, "fase": "B"},
+        {"numero": 8, "direccion": "W", "tipo": "peatonal", "canal": 8, "fase": "A"}
+    ],
+    "supervision": {
+        "habitada": false,
+        "ultima_lectura": null,
+        "estado_conexion": "no_conectada",
+        "eventos": []
+    }
+}

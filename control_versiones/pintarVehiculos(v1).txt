@@ -1,0 +1,55 @@
+
+function pintarVehiculos(vehiculos) {
+  const interseccion = document.querySelector(".intersection");
+
+  const ancho = interseccion.clientWidth;
+  const alto = interseccion.clientHeight;
+
+  // Geometría visual de las vías.
+  const centroX = ancho / 2;
+  const centroY = alto / 2;
+  const anchoVia = 100;
+  const margen = 12;
+
+  // El modelo utiliza metros; aquí convertimos la distancia
+  // a una escala visual limitada al tramo de aproximación.
+  const lineaAlto = 100;
+  const salidaInterseccion = 120;
+  const longitudVisual = 120;
+
+  vehiculos.forEach((vehiculo) => {
+    const elemento = $(`vehiculo-${vehiculo.id}`);
+    if (!elemento) return;
+
+    const posicion = Math.max(
+      0,
+      Math.min(vehiculo.posicion, longitudVisual)
+    );
+
+    if (vehiculo.eje === "NS") {
+      const recorrido = alto / longitudVisual;
+      const y = posicion * recorrido;
+
+      elemento.style.left = `${centroX - anchoVia / 2 + margen}px`;
+      elemento.style.top = `${Math.min(
+        alto - elemento.offsetHeight,
+        Math.max(0, y)
+      )}px`;
+    } else {
+      const recorrido = ancho / longitudVisual;
+      const x = posicion * recorrido;
+
+      elemento.style.left = `${Math.min(
+        ancho - elemento.offsetWidth,
+        Math.max(0, x)
+      )}px`;
+      elemento.style.top = `${centroY + margen}px`;
+    }
+
+    elemento.title =
+      `Vehículo ${vehiculo.id} · ${vehiculo.eje} · ` +
+      `${vehiculo.posicion.toFixed(1)} m · ${vehiculo.estado}`;
+
+    elemento.dataset.estado = vehiculo.estado;
+  });
+}
